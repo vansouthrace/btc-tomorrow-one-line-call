@@ -1,14 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry =
-  "BTC closes Friday at $51,570 as buyers reclaim the realized-price wall after the Fed's 25bp hike sell-off reverses.";
+// Call for Friday 11 Dec 2026 close. Grounded in the live check on 10 Dec 2026:
+// BTC ~$50,100-50,400, +6% in 24h, reclaimed $50,000 after the Fed's 25bp
+// hike to 4.25% on 9 Dec (closes: 5 Dec $43,079, 8 Dec $47,328, 9 Dec $50,306).
+// $51,850 is a measured continuation above the $51,000 trigger level.
+const ENTRY = `Bitcoin closes Friday at $51,850 as traders buy the Fed's 25bp hike and push it through $51,000 resistance.`;
 
-if (!entry.trim() || entry.length > 160) {
-  throw new Error("Entry must be 1-160 characters.");
+if (!ENTRY.trim() || ENTRY.length > 160) {
+  throw new Error(`Entry must be 1-160 chars, got ${ENTRY.length}`);
 }
 
-console.log(`Entry length: ${entry.length} characters`);
-
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry + "\n", "utf8");
-console.log(entry);
+writeFileSync("/output/entry.txt", ENTRY + "\n", "utf8");
+console.log(ENTRY);
+console.log(`\n[${ENTRY.length} chars]`);
